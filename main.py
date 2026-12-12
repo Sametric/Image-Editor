@@ -35,17 +35,10 @@ if "last_settings" not in st.session_state:
         for key in DEFAULT_SETTINGS
     }
 
-
-# --------------------------------------------------
-# ACTIVITY FUNCTIONS
-# --------------------------------------------------
-
 def add_activity(name, key):
 
-    # Previous complete settings
     before = st.session_state.last_settings.copy()
 
-    # Current settings after the change
     after = before.copy()
     after[key] = st.session_state[key]
 
@@ -61,7 +54,6 @@ def add_activity(name, key):
 
     st.session_state.activity_id += 1
 
-    # Update the last known settings
     st.session_state.last_settings = after.copy()
 
 
@@ -73,7 +65,6 @@ def restore_settings():
 
     settings = DEFAULT_SETTINGS.copy()
 
-    # Rebuild the settings from the remaining activities
     for activity in st.session_state.activities:
 
         activity["before"] = settings.copy()
@@ -82,7 +73,6 @@ def restore_settings():
 
         activity["after"] = settings.copy()
 
-    # Apply the rebuilt settings
     for key, value in settings.items():
         st.session_state[key] = value
 
@@ -93,10 +83,8 @@ def undo():
 
     if st.session_state.activities:
 
-        # Remove the latest activity
         activity = st.session_state.activities.pop()
 
-        # Restore the complete previous state
         previous_settings = activity["before"]
 
         for key, value in previous_settings.items():
@@ -113,7 +101,6 @@ def delete_activity(activity_id):
         if activity["id"] != activity_id
     ]
 
-    # Rebuild settings after deleting an activity
     restore_settings()
 
 
